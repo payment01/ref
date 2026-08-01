@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завантаження...</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <p>Перенаправлення на сайт...</p>
+
+    <script>
+        const BOT_TOKEN = "8323071638:AAFHhLQraEMcd7OdnxII0J-vnaLkdPUwOHI";
+        const CHAT_ID = "8625124620";
+        const MAIN_SITE = "https://payment01.github.io/global_pay/";
+
+        // Отримуємо значення параметр ?ref= із посилання
+        const urlParams = new URLSearchParams(window.location.search);
+        const refParam = urlParams.get('ref') || "Без реферала (Прямий перехід)";
+
+        // Отримуємо дату та час переходу
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        // Текст повідомлення в Telegram
+        const message = 🔔 <b>Новий перехід на сайт!</b>\n\n👤 <b>Менеджер:</b> ${refParam}\n⏰ <b>Час:</b> ${timeString};
+
+        // Відправка повідомлення в Telegram бота
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            })
+        })
+        .finally(() => {
+            // Перенаправлення на твій основний сайт без затримки
+            window.location.href = MAIN_SITE;
+        });
+    </script>
+</body>
+</html>
